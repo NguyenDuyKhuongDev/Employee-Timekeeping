@@ -1,0 +1,48 @@
+﻿@* @model List<MonthStatusViewModel>
+@{
+    ViewData["Title"] = "Trạng Thái Lương Các Tháng";
+}
+
+<div class="container mt-4">
+    <h2>Trạng Thái Lương</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Tháng</th>
+                <th>Năm</th>
+                <th>Nhân viên</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var month in Model)
+            {
+                <tr>
+                    <td>@month.Month</td>
+                    <td>@month.Year</td>
+                    <td>@month.EmployeeName</td>
+                    <td>
+                        @if (month.StatusID == 1)
+                        {
+                            <span class="badge bg-warning">Đang tính lương</span>
+                        }
+                        else if (month.StatusID == 2)
+                        {
+                            <span class="badge bg-success">Đã chốt lương</span>
+                        }
+                        else if (month.StatusID == 3)
+                        {
+                            <span class="badge bg-primary">Đã thanh toán</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="PayrollDetail" asp-route-month="@month.Month" asp-route-year="@month.Year" asp-route-employeeId="@month.EmployeeID" class="btn btn-info btn-sm">Xem</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+ *@

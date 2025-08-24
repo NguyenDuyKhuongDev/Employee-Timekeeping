@@ -1,0 +1,75 @@
+﻿@model List<FinalPRN221.Models.Employee_WorkSchedule>
+
+@{
+    ViewData["Title"] = "Bảng Chấm Công";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center">Bảng Chấm Công</h2>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error))
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <table class="table table-bordered mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Ngày</th>
+                <th>Ca Làm Việc</th>
+                <th>Giờ Bắt Đầu</th>
+                <th>Giờ Kết Thúc</th>
+                <th>Trạng Thái</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody>
+ @if(Model != null && Model.Any())
+            {
+            @foreach (var schedule in Model)
+            {
+                var isCheckedIn = ViewBag.CheckInOutButton.Contains(schedule.WorkScheduleId);
+                <tr>
+                    <td>@schedule.WorkSchedule.StartTime.ToString("dd/MM/yyyy")</td>
+                    <td>Ca @schedule.WorkScheduleId</td>
+                    <td>@schedule.WorkSchedule.StartTime.ToString("HH:mm")</td>
+                    <td>@schedule.WorkSchedule.EndTime.ToString("HH:mm")</td>
+                    <td>
+                        @if (isCheckedIn)
+                        {
+                            <span class="badge bg-success">Đã Check-In</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Chưa Check-In</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!isCheckedIn)
+                        {
+                            <!-- Nút Check-In -->
+                            <form method="post" asp-action="CheckIn" class="d-inline">
+                                <input type="hidden" name="timeCheckIn" value="@DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")" />
+                                <input type="hidden" name="StartTimeofWorkShcedule" value="@schedule.WorkSchedule.StartTime.ToString("yyyy-MM-dd HH:mm:ss")" />
+                                <input type="hidden" name="workScheduleId" value="@schedule.WorkScheduleId" />
+                                <input type="hidden" name="emp_workScheduleId" value="@schedule.WorkScheduleId" />
+                                <button type="submit" class="btn btn-primary">Check-In</button>
+                            </form>
+                        }
+
+                        <!-- Nút Check-Out (nếu đã Check-In) -->
+                        @if (isCheckedIn)
+                        {
+                            <form method="post" asp-action="CheckOut" class="d-inline">
+                                <input type="hidden" name="checkOutTime" value="@DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")" />
+                                <input type="hidden" name="StartTimeofWorkShcedule" value="@schedule.WorkSchedule.StartTime.ToString("yyyy-MM-dd HH:mm:ss")" />
+                                <button type="submit" class="btn btn-danger">Check-Out</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,142 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model List<ApplicationUser>
+@{
+    ViewData["Title"] = "User List";
+    var avatarDataList = ViewBag.UnsplashAvatarURLs as List<string>;
+    var DictionaryUserUrl = ViewBag.DictionaryUserUrl as Dictionary<string, string> ?? null;
+    var defaultAvatar = ViewBag.DefaultAvatar as string ?? Url.Content("~/images/default-avatar.png");
+    var departments = ViewBag.Departments as SelectList;
+    var userList = ViewBag.Users as List<ApplicationUser> ?? Model;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<!-- Keep your existing styles -->
+
+<div class="container anime-card">
+    <!-- Keep your existing header and search/filter code -->
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover anime-table">
+            <thead>
+                <tr>
+                    <th>Avatar</th>
+                    @if (userList?.Any() == true)
+                    {
+                        <th>@Html.DisplayNameFor(model => model.First().Id)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Name)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Email)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Dob)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Gender)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Address)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Department)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().Position)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
+                    }
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (userList?.Any() == true)
+                {
+                    @foreach (var item in userList)
+                    {
+                        var index = userList.IndexOf(item);
+                        // Handle both single user case and multiple users case
+                        var avatarURL = (userAvatarList.Count > index) ? userAvatarList[index] :
+                        (userAvatarList.Count == 1 && userList.Count == 1) ? userAvatarList.First() :
+                        defaultAvatar;
+
+                        var modalId = $"avatarModal-{item.Id}";
+
+                        <tr>
+                            <td class="text-center">
+                                <form asp-controller="Account" asp-action="UploadAvatarUrlAsync" method="post" id="avatarForm-@item.Id" class="avatar-form">
+                                    <input type="hidden" name="userId" value="@item.Id" />
+                                    <input type="hidden" name="avatarURL" id="avatarURLInput-@item.Id" value="@avatarURL" />
+
+                                    <img id="avatarImage-@item.Id"
+                                         src="@avatarURL"
+                                         alt="Avatar"
+                                         class="anime-avatar"
+                                         style="cursor: pointer; width: 80px; height: 80px; border-radius: 50%; object-fit: cover;"
+                                         data-bs-toggle="modal"
+                                         data-bs-target="#@modalId" />
+                                </form>
+
+                                <!-- Avatar Selection Modal -->
+                                <div class="modal fade" id="@modalId" tabindex="-1" aria-labelledby="@modalId-Label" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="@modalId-Label">Select Avatar for @item.Name</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="row row-cols-4 row-cols-md-6 g-4">
+                                                    @if (avatarDataList != null)
+                                                    {
+                                                        @foreach (var avatar in avatarDataList)
+                                                        {
+                                                            <div class="col text-center">
+                                                                <img src="@avatar"
+                                                                     onclick="selectAvatar('@item.Id', '@avatar')"
+                                                                     class="avatar-option img-thumbnail"
+                                                                     style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%; cursor: pointer;"
+                                                                     title="Select this avatar" />
+                                                            </div>
+                                                        }
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Keep the rest of your table cells -->
+                            <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                            <!-- ... other table cells ... -->
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function selectAvatar(userId, avatarUrl) {
+            // Update the hidden input value
+            document.getElementById(`avatarURLInput-${userId}`).value = avatarUrl;
+
+            // Update the avatar image preview
+            document.getElementById(`avatarImage-${userId}`).src = avatarUrl;
+
+            // Submit the form
+            document.getElementById(`avatarForm-${userId}`).submit();
+
+            // Close the modal
+            var modal = bootstrap.Modal.getInstance(document.getElementById(`avatarModal-${userId}`));
+            if (modal) {
+                modal.hide();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Add animation when avatar is clicked
+            document.querySelectorAll('.anime-avatar').forEach(avatar => {
+                avatar.addEventListener('click', function () {
+                    this.classList.add('animate__animated', 'animate__pulse');
+                    setTimeout(() => {
+                        this.classList.remove('animate__animated', 'animate__pulse');
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+}

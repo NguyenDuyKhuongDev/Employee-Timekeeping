@@ -1,0 +1,24 @@
+﻿Các Bước cấu hình identity:
++ cấu hình program.cs
++tạo dbcontext
++nếu thêm các atribute vào user thì phải thêm 1 class kế thừa identityuser
++dowload các package cần thiết
+
++sau khi chỉnh sửa trong db thêm bảng nào thì phải scafold lên 
++ sau đó update database để đồng bộ migration 
++sau đó thêm thắt sửa gì trong db thì tạo migration rồi update db
+
+
+Lỗi :
++ lỗi ko tìm thấy key : base.OnModelCreating(modelBuilder); thêm dòng này vòa dbcontext dưới 
+hàm onmodelcreate
++ dbcontext phải kế thừa :IdentityDbContext<ApplicationUser>
++ lỗi không generate được controller thì cứ update phiên bản mấy cái package cao hơn 
+cái package  generatecode là được 
++ các bảng cỉa identity khi không scafold ra thì đôi khi sẽ thiếu quan hệ giữa nó và các bảng dc scafold trogn 
+dbcontext vì thế phải thêm các trường virtual trogn các class model liên quan và xây dụng phần code 
+fluent api thể hiện liên kết bảng giữa các bảng identity và bảng ngoài
+
+*note phần làm show/unshow button checkin :b1 . lấy những bản chấm công đã được thực hiện trong ngày của người dùng
+b2 tìm những ca làm việc  đã được checkin trong ngày của người dùng
+b3 đẩy lên index để so sánh id với các employee_workshcedule khác đúng thì hiện button sai thì ko hiện

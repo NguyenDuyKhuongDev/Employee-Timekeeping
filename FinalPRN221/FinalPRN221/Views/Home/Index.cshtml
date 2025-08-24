@@ -1,0 +1,247 @@
+﻿@using FinalPRN221.MongoDb.model
+@{
+    ViewData["Title"] = "Home Page";
+    var notifications = ViewBag.Notice ?? new List<ChatMessage>();
+    var messages = ViewBag.personalMessages ?? new List<ChatMessage>();
+    var departmentNotifications = ViewBag.departmentMessages ?? new List<ChatMessage>();
+    List<Department> departments = ViewBag.Departments ?? new List<Department>();
+    var isAdmin = User.IsInRole("Admin");
+    var department = ViewBag.DepartmentName ?? "";
+}
+
+@if (User.Identity.IsAuthenticated)
+{
+    if (isAdmin)
+    {
+        Layout = "~/Views/_AdminLayout.cshtml";
+    }
+
+    <style>
+        /* Anime-style notification and chat panels */
+        .anime-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(106, 76, 156, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .anime-notification-item {
+            background: rgba(245, 240, 255, 0.7);
+            border-left: 4px solid #b399d4;
+            transition: all 0.3s ease;
+        }
+
+            .anime-notification-item:hover {
+                background: rgba(255, 255, 255, 0.9);
+                transform: translateX(5px);
+            }
+
+        .anime-btn {
+            background: linear-gradient(135deg, #6a4c9c, #8a6dbb);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(106, 76, 156, 0.3);
+        }
+
+            .anime-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(106, 76, 156, 0.4);
+            }
+
+        .anime-btn-danger {
+            background: linear-gradient(135deg, #dc3545, #e35d6a);
+        }
+
+        .anime-chat-header {
+            background: linear-gradient(135deg, #6a4c9c, #8a6dbb);
+            color: white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .anime-input {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(106, 76, 156, 0.3);
+            border-radius: 20px;
+            padding: 8px 15px;
+        }
+
+            .anime-input:focus {
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(106, 76, 156, 0.3);
+            }
+
+        .notification-badge {
+            background: #ff4081;
+            box-shadow: 0 0 8px rgba(255, 64, 129, 0.6);
+        }
+    </style>
+
+    <div id="notificationPanel" class="hidden fixed bottom-16 right-4 w-96 anime-panel p-4 max-h-96 overflow-y-auto z-50">
+        <h3 class="text-purple-800 font-bold mb-2 flex items-center">
+            <i class="fas fa-bell mr-2"></i> Thông báo
+        </h3>
+        <ul id="notificationList" class="space-y-2">
+            @foreach (var notification in notifications)
+            {
+                <li class="anime-notification-item p-3 rounded-lg">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="text-xs text-purple-600 mb-1">
+                                <i class="far fa-clock mr-1"></i>@notification.Timestamp.ToLocalTime()
+                            </div>
+                            <div class="font-medium text-purple-900">
+                                <i class="fas fa-user-circle mr-1"></i>@notification.SenderName:
+                            </div>
+                            <p class="text-gray-800">@notification.Message</p>
+                        </div>
+                        @if (isAdmin)
+                        {
+                            <form method="post" action="/Notification/DeleteNotification">
+                                <input type="hidden" name="notificationId" value="@notification.Id" />
+                                <button type="submit" class="anime-btn anime-btn-danger text-sm px-3 py-1">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div id="departmentNotificationPanel" class="hidden fixed bottom-16 right-4 w-96 anime-panel p-4 max-h-96 overflow-y-auto z-50">
+        <h3 class="text-purple-800 font-bold mb-2 flex items-center">
+            <i class="fas fa-users mr-2"></i> Thông báo bộ phận @department
+        </h3>
+        <ul id="departmentNotificationList" class="space-y-2">
+            @foreach (var departmentNotification in departmentNotifications)
+            {
+                <li class="anime-notification-item p-3 rounded-lg">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="text-xs text-purple-600 mb-1">
+                                <i class="far fa-clock mr-1"></i>@departmentNotification.Timestamp.ToLocalTime()
+                            </div>
+                            <div class="font-medium text-purple-900">
+                                <i class="fas fa-user-circle mr-1"></i>@departmentNotification.SenderName:
+                            </div>
+                            <p class="text-gray-800">@departmentNotification.Message</p>
+                        </div>
+                        @if (isAdmin)
+                        {
+                            <form method="post" action="/Notification/DeleteNotification">
+                                <input type="hidden" name="notificationId" value="@departmentNotification.Id" />
+                                <button type="submit" class="anime-btn anime-btn-danger text-sm px-3 py-1">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+
+    @if (isAdmin)
+    {
+        <div id="createNotificationForm" class="hidden fixed bottom-16 right-4 w-96 anime-panel p-4 z-50">
+            <h3 class="text-purple-800 font-bold mb-4 flex items-center">
+                <i class="fas fa-plus-circle mr-2"></i> Tạo thông báo
+            </h3>
+            <form method="post" action="/Notification/CreateNotification" class="space-y-4">
+                <div>
+                    <label class="block text-purple-700 mb-1">
+                        <i class="fas fa-comment-alt mr-1"></i> Tin nhắn:
+                    </label>
+                    <input type="text" name="message" class="anime-input w-full" required />
+                </div>
+
+                <div>
+                    <label class="block text-purple-700 mb-1">
+                        <i class="fas fa-building mr-1"></i> Bộ phận:
+                    </label>
+                    <select name="DepartmentId" class="anime-input w-full" required>
+                        <option value="All">Tất cả các phòng ban</option>
+                        @foreach (var dept in departments)
+                        {
+                            <option value="@dept.Id.ToString()">@dept.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="anime-btn w-full py-2">
+                    <i class="fas fa-paper-plane mr-1"></i> Gửi thông báo
+                </button>
+            </form>
+        </div>
+    }
+
+    <div id="chatBoxes" class="fixed bottom-4 right-4 flex space-x-4 z-50"></div>
+
+    <script>
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            panel.classList.toggle('hidden');
+
+            // Close other panels when opening a new one
+            if (!panel.classList.contains('hidden')) {
+                document.querySelectorAll('.anime-panel').forEach(p => {
+                    if (p.id !== panelId) p.classList.add('hidden');
+                });
+            }
+        }
+
+        function openChat(userId, userName) {
+            if (document.getElementById(`chatBox_${userId}`)) return;
+
+            let chatBox = document.createElement("div");
+            chatBox.id = `chatBox_${userId}`;
+            chatBox.className = "anime-panel w-80 flex flex-col";
+            chatBox.innerHTML = `
+                        <div class="anime-chat-header p-3 flex justify-between items-center">
+                            <span class="font-medium"><i class="fas fa-user-circle mr-2"></i>${userName}</span>
+                            <button onclick="closeChat('${userId}')" class="text-white hover:text-purple-200">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div id="chatMessages_${userId}" class="p-3 flex-1 overflow-y-auto max-h-60 bg-white bg-opacity-50"></div>
+                        <div class="p-3 bg-white bg-opacity-30">
+                            <input type='text' id='chatInput_${userId}' class='anime-input w-full mb-2' placeholder='Nhập tin nhắn...'>
+                            <button onclick='sendMessage("${userId}")' class='anime-btn w-full py-2'>
+                                <i class="fas fa-paper-plane mr-1"></i> Gửi
+                            </button>
+                        </div>`;
+            document.getElementById("chatBoxes").appendChild(chatBox);
+        }
+
+        function closeChat(userId) {
+            const chatBox = document.getElementById(`chatBox_${userId}`);
+            if (chatBox) chatBox.remove();
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("form").forEach(form => {
+                form.addEventListener("submit", function () {
+                    const submitButton = form.querySelector("button[type='submit']");
+                    if (submitButton) {
+                        submitButton.disabled = true;
+                        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Đang xử lý...';
+                        setTimeout(() => {
+                            submitButton.disabled = false;
+                            submitButton.innerHTML = '<i class="fas fa-paper-plane mr-1"></i> Gửi';
+                        }, 2000);
+                    }
+                });
+            });
+        });
+    </script>
+}
+else
+{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}

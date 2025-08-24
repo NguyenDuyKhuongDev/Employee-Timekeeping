@@ -1,0 +1,41 @@
+﻿@* @model List<PayrollDetailViewModel>
+@{
+    ViewData["Title"] = "Chi Tiết Lương Tháng " + ViewBag.Month + "/" + ViewBag.Year;
+}
+
+<div class="container mt-4">
+    <h2>Chi Tiết Lương Tháng @ViewBag.Month / @ViewBag.Year</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nhân viên</th>
+                <th>Lương cơ bản</th>
+                <th>Phụ cấp</th>
+                <th>Thưởng</th>
+                <th>Phạt</th>
+                <th>Làm thêm</th>
+                <th>Tổng lương</th>
+                <th>Ghi chú</th>
+                <th>Người cập nhật</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var payroll in Model)
+            {
+                <tr>
+                    <td>@payroll.EmployeeID</td>
+                    <td>@payroll.BasicSalary.ToString("C")</td>
+                    <td>@payroll.Allowance.ToString("C")</td>
+                    <td>@payroll.Bonus.ToString("C")</td>
+                    <td>@payroll.FineSalary.ToString("C")</td>
+                    <td>@payroll.OverTimePay.ToString("C")</td>
+                    <td><strong>@payroll.TotalSalary.ToString("C")</strong></td>
+                    <td>@payroll.Note</td>
+                    <td>@payroll.UpdateBy</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+ *@

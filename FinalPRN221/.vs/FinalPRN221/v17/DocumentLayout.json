@@ -1,0 +1,146 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\LAPTOP\\Desktop\\pe prn222\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|d:\\workspace\\.net\\prn221final\\finalprn221\\finalprn221\\models\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|solutionrelative:finalprn221\\models\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|d:\\workspace\\.net\\prn221final\\finalprn221\\finalprn221\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|solutionrelative:finalprn221\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|d:\\workspace\\.net\\prn221final\\finalprn221\\finalprn221\\controllers\\logscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|solutionrelative:finalprn221\\controllers\\logscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|d:\\workspace\\.net\\prn221final\\finalprn221\\finalprn221\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|solutionrelative:finalprn221\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|d:\\workspace\\.net\\prn221final\\finalprn221\\finalprn221\\views\\account\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|solutionrelative:finalprn221\\views\\account\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|d:\\workspace\\.net\\prn221final\\finalprn221\\finalprn221\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77156D94-5B92-440B-8867-89792595AAC2}|FinalPRN221\\FinalPRN221.csproj|solutionrelative:finalprn221\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\Desktop\\pe prn222\\Program.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\Desktop\\pe prn222\\Program.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAAwAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T08:55:13.438Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "FinalPRN221\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "FinalPRN221\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAADwAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T06:33:15.094Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Views\\Account\\Index.cshtml",
+              "RelativeDocumentMoniker": "FinalPRN221\\Views\\Account\\Index.cshtml",
+              "ToolTip": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Views\\Account\\Index.cshtml",
+              "RelativeToolTip": "FinalPRN221\\Views\\Account\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIEAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T06:22:12.452Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\appsettings.json",
+              "RelativeDocumentMoniker": "FinalPRN221\\appsettings.json",
+              "ToolTip": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\appsettings.json",
+              "RelativeToolTip": "FinalPRN221\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-06T08:14:19.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LogsController.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Controllers\\LogsController.cs",
+              "RelativeDocumentMoniker": "FinalPRN221\\Controllers\\LogsController.cs",
+              "ToolTip": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Controllers\\LogsController.cs",
+              "RelativeToolTip": "FinalPRN221\\Controllers\\LogsController.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAADwvxYAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T17:18:44.838Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ApplicationDBContext.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Models\\ApplicationDBContext.cs",
+              "RelativeDocumentMoniker": "FinalPRN221\\Models\\ApplicationDBContext.cs",
+              "ToolTip": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Models\\ApplicationDBContext.cs",
+              "RelativeToolTip": "FinalPRN221\\Models\\ApplicationDBContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-19T07:22:11.912Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Program.cs",
+              "RelativeDocumentMoniker": "FinalPRN221\\Program.cs",
+              "ToolTip": "D:\\WorkSpace\\.Net\\PRN221FINAL\\FinalPRN221\\FinalPRN221\\Program.cs",
+              "RelativeToolTip": "FinalPRN221\\Program.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAAAE8AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-19T02:45:00.952Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

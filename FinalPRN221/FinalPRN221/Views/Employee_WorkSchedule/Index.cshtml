@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Employee_WorkSchedule>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Lịch làm việc nhân viên</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmployeeId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WorkSchedule)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Employee.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Employee.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.WorkSchedule.Name)
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-controller="Employee_WorkSchedule" asp-route-employeeId="@item.EmployeeId" asp-route-workScheduleId="@item.WorkScheduleId" class="btn btn-warning btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

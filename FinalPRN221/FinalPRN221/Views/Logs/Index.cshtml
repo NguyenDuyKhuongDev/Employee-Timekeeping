@@ -1,0 +1,194 @@
+﻿@model IEnumerable<FinalPRN221.Models.Log>
+
+@{
+    ViewData["Title"] = "Log Viewer - System Records";
+}
+
+<style>
+    /* Anime-inspired styling */
+    body {
+        background-color: #f0f0fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url('https://wallpapercave.com/wp/wp5131754.png');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 2px;
+    }
+
+    .container {
+        background-color: transparent; /* Bỏ hoàn toàn nền trắng */
+        padding: 20px;
+        margin-top: 5px; /* Tạo khoảng trống cho ảnh anime */
+    }
+
+    h1 {
+        color: #fff;
+        text-align: center;
+        font-weight: bold;
+        text-shadow: 2px 2px 8px rgba(106, 76, 156, 0.8);
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+        position: relative;
+        background: rgba(106, 76, 156, 0.5);
+        padding: 15px;
+        border-radius: 10px;
+        backdrop-filter: blur(2px);
+    }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #fff, #b399d4);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        background-color: rgba(255, 255, 255, 0.15); /* Làm trong suốt bảng */
+        backdrop-filter: blur(3px);
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+        .table thead {
+            background: linear-gradient(135deg, rgba(106, 76, 156, 0.7), rgba(138, 109, 187, 0.7));
+            color: white;
+        }
+
+        .table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+        }
+
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(224, 224, 240, 0.3);
+            vertical-align: middle;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+            .table tbody tr:hover {
+                background-color: rgba(245, 240, 255, 0.3);
+                transform: translateX(5px);
+            }
+
+    .log-level {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        display: inline-block;
+        min-width: 60px;
+        text-align: center;
+    }
+
+    .log-level-info {
+        background-color: rgba(212, 237, 255, 0.7);
+        color: #0d6efd;
+    }
+
+    .log-level-warning {
+        background-color: rgba(255, 243, 205, 0.7);
+        color: #ffc107;
+    }
+
+    .log-level-error {
+        background-color: rgba(248, 215, 218, 0.7);
+        color: #dc3545;
+    }
+
+    .timestamp {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+    }
+
+    .exception {
+        max-width: 300px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .message-cell {
+        font-family: 'Courier New', monospace;
+    }
+
+    .anime-char {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 180px;
+        opacity: 0.95;
+        z-index: 1;
+        filter: drop-shadow(0 0 12px rgba(106, 76, 156, 0.6));
+        transition: all 0.3s ease;
+    }
+
+        .anime-char:hover {
+            transform: scale(1.05);
+        }
+
+    .header-space {
+        height: 120px;
+        position: relative;
+    }
+</style>
+
+@* <div class="header-space">
+    <img src="https://i.pinimg.com/originals/ce/df/49/cedf491b08d612084d260511ce0a8052.jpg" class="anime-char" alt="Anime character">
+</div> *@
+
+<div class="container">
+    <h1>✨ System Log Records ✨</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Message</th>
+                <th>Level</th>
+                <th>Timestamp</th>
+                <th>Exception</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="message-cell">
+                        @Html.DisplayFor(modelItem => item.Message)
+                    </td>
+                    <td>
+                        <span class="log-level log-level-@item.Level.ToString().ToLower()">
+                            @Html.DisplayFor(modelItem => item.Level)
+                        </span>
+                    </td>
+                    <td class="timestamp">
+                        @item.TimeStamp.ToString()
+                    </td>
+                    <td class="exception" title="@item.Exception">
+                        @Html.DisplayFor(modelItem => item.Exception)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
